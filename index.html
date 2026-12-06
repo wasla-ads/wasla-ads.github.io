@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شبكة وصلة الإعلانية</title>
+<meta name="description" content="شبكة وصلة الإعلانية: فيديوهات موشن جرافيك عربية لإعلانات المنتجات والخدمات والقصص والمعلومات. 30 ريال للدقيقة، تسليم خلال يومين. اطلب عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident small studio talking straight to a shop owner, warm and direct
+   IDEA brand: شبكة وصلة الإعلانية (plum, red, yellow logo); a reel feed on a phone: the page shows the work as it will be watched, then a price tag
+   PICTURE a phone in the hero playing a real reel, then a swipeable shelf of phones with the samples
+   COLOUR the logo: plum field, red for actions, yellow for prices; night is the same plum darker
+   TYPE Alexandria for headings and numbers, Tajawal for text
+   LAYOUT laptop: title and CTA beside the phone; phone: title, phone, CTA, then single-column bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c1d);--ink:light-dark(#2a1634,#f5eef8);--soft:light-dark(#5e4a68,#bfaecb);--field:#3b2148;--field2:#2a1634;--on:#ffffff;--onsoft:#dccbe6;--acc:#e8153f;--accink:#ffffff;--yel:#f6b428;--card:light-dark(#fbf5f0,#22132b);--line:light-dark(#eadfe6,#3a2546)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Alexandria,Tajawal,system-ui,sans-serif;letter-spacing:0;line-height:1.25;margin:0}
+h1{font-size:clamp(34px,6.4vw,58px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,40px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.lede{color:var(--soft);max-width:60ch;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--acc);color:#fff;font:700 18px/1.2 Alexandria,Tajawal,sans-serif;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn svg{width:24px;height:24px;flex:none}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.tel{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:Alexandria,sans-serif}
+/* hero */
+.hero{background:var(--field);color:var(--on);position:relative;overflow:hidden}
+:root[data-theme=dark] .hero,:root:not([data-theme=light]) .hero{background:var(--field)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.bar{background:#fff;padding:10px max(5vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin-inline:auto}
+.top img{height:84px;width:auto;display:block}
+.mark{font:800 20px/1 Alexandria,sans-serif;display:flex;align-items:center;gap:10px}
+.mark i{width:14px;height:14px;border-radius:4px;background:var(--acc);transform:rotate(45deg);display:block}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+.nav a{text-decoration:none;color:#5e4a68;padding:10px 0;font-weight:500}
+.nav a:hover{color:#e8153f}
+.hero p.sub{color:var(--onsoft);font-size:clamp(17px,2vw,20px);margin-top:16px;max-width:34ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.price-chip{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:var(--onsoft);font-size:15px}
+.price-chip b{display:block;color:var(--yel);font:800 26px/1.2 Alexandria,sans-serif}
+.price-chip b small{font-size:15px;font-weight:500;color:var(--onsoft)}
+.stage{position:relative;display:grid;place-items:center;padding-block:8px}
+.stage::before{content:"";position:absolute;width:64%;aspect-ratio:1;border:28px solid var(--acc);border-radius:22px;transform:rotate(45deg);inset-inline-start:4%;top:12%}
+.stage .phone{z-index:1}
+.stage::after{content:"";position:absolute;z-index:0;width:56px;height:56px;border-radius:12px;background:var(--yel);inset-inline-start:10%;bottom:14%}
+.phone{position:relative;width:min(300px,72vw);border-radius:38px;background:#140a19;padding:10px;box-shadow:0 2px 0 #5a3a6a inset,0 30px 60px -20px rgba(0,0,0,.55)}
+.phone video,.phone img{width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:29px;display:block;background:#000}
+.phone::after{content:"";position:absolute;top:16px;left:50%;width:70px;height:7px;border-radius:9px;background:#140a19;transform:translateX(-50%)}
+.tag{position:absolute;bottom:10%;inset-inline-end:-4%;background:#fff;color:#2a1634;border-radius:16px;padding:10px 16px;font:700 15px/1.35 Tajawal,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.tag b{font:800 22px/1 Alexandria,sans-serif;color:#e8153f;display:block}
+/* samples */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.arrows button:hover{border-color:var(--acc)}
+.shelf{display:flex;gap:clamp(16px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 12px;scrollbar-width:thin}
+.item{flex:0 0 clamp(220px,24vw,260px);scroll-snap-align:start}
+.item .phone{width:100%;border-radius:30px;padding:7px}
+.item .phone video{border-radius:24px}
+.item .phone::after{display:none}
+.item h3{margin-top:14px}
+.item p{color:var(--soft);font-size:15px;line-height:1.55;margin-top:4px}
+.dur{font:500 14px/1 Alexandria,sans-serif;color:var(--soft);white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+/* services */
+.svc{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:32px}
+.s svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s h3{margin-top:12px}
+.s p{color:var(--soft);font-size:16px;margin-top:6px}
+/* steps */
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);counter-reset:st}
+.steps li{counter-increment:st;border-top:3px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(st);font:800 44px/1 Alexandria,sans-serif;color:var(--acc);display:block;margin-bottom:10px}
+.steps p{color:var(--soft);margin-top:6px}
+/* pricing */
+.pricing{background:var(--field2);color:var(--on)}
+.pricing .lede{color:var(--onsoft)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:32px;align-items:stretch}
+.rates{display:grid;gap:0;align-content:start}
+.rate{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #4a2f59}
+.rate:first-child{border-top:1px solid #4a2f59}
+.rate span{font-size:18px}
+.rate small{display:block;color:var(--onsoft);font-size:14px}
+.rate b{font:800 clamp(26px,3.4vw,34px)/1 Alexandria,sans-serif;color:var(--yel);white-space:nowrap}
+.rate b em{font-style:normal;font-size:15px;font-weight:500;color:var(--onsoft)}
+.calc{background:#3b2148;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.calc h3{font-size:19px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc label{display:grid;gap:6px;font-size:15px;color:var(--onsoft)}
+.calc input{width:100%;min-height:48px;border-radius:12px;border:2px solid #6a4a7a;background:#2a1634;color:#fff;font:700 18px/1 Alexandria,sans-serif;padding:8px 12px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid #6a4a7a;padding-top:16px}
+.total .num{font-size:clamp(40px,6vw,56px);font-weight:800;color:#fff;white-space:nowrap}
+.total .num small{font-size:18px;color:var(--onsoft);font-weight:500}
+.sum{color:var(--onsoft);font-size:15px}
+/* faq */
+.faq{max-width:820px;margin-top:24px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font:700 18px/1.5 Alexandria,Tajawal,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--acc);flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);padding-bottom:16px}
+/* end */
+.end{background:var(--yel);color:#2a1634;text-align:start}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end .btn{background:#2a1634;color:#fff}
+.end p{margin-top:8px;font-size:18px}
+footer{background:#170c1d;color:#dccbe6;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:2}.top img{height:64px}.hero .cta,.price-chip{order:3}.nav{display:none}.steps{grid-template-columns:minmax(0,1fr)}.phone{width:min(260px,66vw)}.tag{inset-inline-end:2%}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields label:last-child{grid-column:1/-1}.item{flex-basis:72vw}.arrows{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="top">
+    <img src="v/logo.png" alt="شبكة وصلة الإعلانية" width="385" height="240">
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#samples">النماذج</a><a href="#services">الخدمات</a><a href="#pricing">الأسعار</a><a href="#faq">أسئلة</a>
+    </nav>
+  </div>
+</div>
+<header class="hero band">
+  <div class="wrap">
+    <div class="copy">
+      <h1>فيديو موشن جرافيك يشرح فكرتك ويبيع منتجك في ثوانٍ</h1>
+      <p class="sub">في شبكة وصلة الإعلانية نصمم فيديوهات عربية متحركة لإعلانات المنتجات والخدمات، وللقصص والمعلومات، جاهزة للنشر في ريلز وتيك توك وسناب ويوتيوب.</p>
+      <div class="cta">
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>اطلب فيديوك عبر واتساب</a>
+        <a class="btn ghost" href="#samples">شاهد النماذج</a>
+      </div>
+      <div class="price-chip">
+        <div><b>30 <small>ريال</small></b>للدقيقة</div>
+        <div><b>0.5 <small>ريال</small></b>لكل ثانية إضافية</div>
+        <div><b>10 <small>ريال</small></b>لكل تعديل</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone"><video src="v/keynote.mp4" poster="v/keynote.jpg" autoplay muted loop playsinline preload="metadata" aria-label="نموذج فيديو موشن جرافيك"></video></div>
+      <div class="tag"><b>خلال يومين</b>من بعد الاتفاق</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="samples" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>نماذج من أعمالنا</h2>
+        <p class="lede">فيديوهات صممناها بالكامل: حركة على إيقاع الموسيقى، خط عربي متحرك، أيقونات ورسوم بيانية. اضغط على أي فيديو لتشاهده بالصوت.</p>
+      </div>
+      <div class="arrows"><button type="button" id="prev" aria-label="السابق">›</button><button type="button" id="next" aria-label="التالي">‹</button></div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<section id="services" class="band svc">
+  <div class="wrap">
+    <h2>ماذا نصمم لك؟</h2>
+    <p class="lede">فيديو واحد واضح، برسالة واحدة، بلغة جمهورك.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>كيف تطلب؟</h2>
+    <ol class="steps">
+      <li><h3>راسلنا على واتساب</h3><p>أخبرنا عن منتجك أو فكرتك، والمدة التي تريدها، ومقاس الفيديو.</p></li>
+      <li><h3>أرسل المواد</h3><p>النص أو الفكرة، والشعار والألوان، وأي صور أو أرقام تريد ظهورها.</p></li>
+      <li><h3>استلم فيديوك</h3><p>نسلّمك الفيديو بصيغة MP4 خلال يومين من بعد الاتفاق، جاهزًا للنشر.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" class="band pricing">
+  <div class="wrap">
+    <h2>أسعار واضحة، بلا مفاجآت</h2>
+    <p class="lede">تعرف السعر قبل أن تطلب. احسب تكلفة فيديوك هنا.</p>
+    <div class="pgrid">
+      <div class="rates">
+        <div class="rate"><span>الدقيقة الواحدة من الفيديو</span><b>30 <em>ريال</em></b></div>
+        <div class="rate"><span>كل ثانية إضافية<small>بعد الدقائق الكاملة</small></span><b>0.5 <em>ريال</em></b></div>
+        <div class="rate"><span>كل تعديل تطلبه<small>بعد التسليم</small></span><b>10 <em>ريال</em></b></div>
+      </div>
+      <form class="calc" id="calc" autocomplete="off">
+        <h3>حاسبة السعر</h3>
+        <div class="fields">
+          <label for="m">الدقائق<input id="m" type="number" inputmode="numeric" min="1" max="30" value="1"></label>
+          <label for="s">ثوانٍ إضافية<input id="s" type="number" inputmode="numeric" min="0" max="59" value="20"></label>
+          <label for="r">عدد التعديلات<input id="r" type="number" inputmode="numeric" min="0" max="20" value="0"></label>
+        </div>
+        <div class="total">
+          <div class="num" aria-live="polite"><span id="tot">40</span> <small>ريال سعودي</small></div>
+          <p class="sum" id="sum"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <details open><summary>ما مقاسات الفيديو التي تسلّمونها؟</summary><p>عموديًا 9:16 لريلز إنستغرام وتيك توك وسناب شات وشورتس يوتيوب، أو أفقيًا 16:9 ليوتيوب والعروض. حدد المقاس عند الطلب.</p></details>
+      <details><summary>ماذا أرسل لكم لنبدأ؟</summary><p>فكرة الفيديو أو النص المكتوب، وشعارك وألوانك إن وجدت، وأي صور للمنتج أو أرقام أو معلومات تريد عرضها. إن لم يكن لديك نص، نكتبه معك من فكرتك.</p></details>
+      <details><summary>متى أستلم الفيديو؟</summary><p>خلال يومين من بعد الاتفاق على الفكرة واستلام المواد.</p></details>
+      <details><summary>كيف تُحسب التعديلات؟</summary><p>كل تعديل تطلبه بعد تسليم الفيديو يُحسب بـ 10 ريال سعودي، مثل تغيير نص أو صورة أو لون.</p></details>
+      <details><summary>هل الفيديو بالعربية فقط؟</summary><p>نصمم بالعربية أساسًا، مع خط عربي واضح واتجاه من اليمين لليسار، ويمكن إضافة نصوص إنجليزية عند الحاجة.</p></details>
+      <details><summary>كيف أدفع وأستلم؟</summary><p>نتفق على التفاصيل وطريقة الدفع عبر واتساب، ونرسل لك الفيديو بصيغة MP4 بجودة عالية.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band end">
+  <div class="wrap">
+    <div>
+      <h2>إعلانك واااصل..</h2>
+      <p>راسلنا الآن على واتساب: <span class="tel">+967 736 300 780</span></p>
+    </div>
+    <a class="btn wa" href="#" target="_blank" rel="noopener">ابدأ الطلب على واتساب</a>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>شبكة وصلة الإعلانية · تصميم فيديوهات موشن جرافيك للإعلانات والقصص والمعلومات</span>
+    <span>واتساب: <a class="tel wa" href="#" target="_blank" rel="noopener">+967 736 300 780</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const WA='https://wa.me/967736300780?text='+encodeURIComponent('السلام عليكم شبكة وصلة، أريد تصميم فيديو موشن جرافيك.\nنوع الفيديو: \nالمدة التقريبية: \nالمقاس: 9:16 أو 16:9');
+document.querySelectorAll('a.wa').forEach(a=>a.href=WA);
+
+const FALLBACK=[{"file": "insani", "title": "قصة مشروع إنساني", "seconds": 41, "desc": "قصة مصورة من خمس صور ثابتة: كاميرا تتحرك، نصوص تظهر كلمة بكلمة، ورسم بياني لمحاور المشروع."}, {"file": "keynote", "title": "عرض تقني على الإيقاع", "seconds": 21, "desc": "كل قطعة تتحرك على نبضة الموسيقى، مع فيزياء حقيقية وتأثيرات ضوئية."}, {"file": "kinetic", "title": "طباعة حركية", "seconds": 16, "desc": "الكلمة هي البطل: تكبر وتهدأ مع الصوت لتوصل رسالة واحدة بقوة."}, {"file": "icons", "title": "أيقونات وشرح واجهات", "seconds": 13, "desc": "أيقونات متحركة وبطاقات وخطوات تشرح خدمة أو تطبيقًا بنظرة."}];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=x=>/^[a-z0-9_-]+$/i.test(x)?x:'';
+const shelf=document.getElementById('shelf');
+const render=list=>{
+ shelf.innerHTML=list.filter(s=>safe(s.file)).map(s=>`<article class="item"><div class="phone"><video src="v/${safe(s.file)}.mp4" poster="v/${safe(s.file)}.jpg" controls playsinline preload="none" aria-label="${esc(s.title)}"></video></div><h3>${esc(s.title)} <span class="dur">${esc(s.seconds)} ث</span></h3><p>${esc(s.desc)}</p></article>`).join('');
+ const vids=[...document.querySelectorAll('video')];
+ vids.forEach(v=>v.addEventListener('play',()=>{if(v.loop)return;vids.forEach(o=>{if(o!==v&&!o.paused&&!o.loop)o.pause()})}));
+};
+render(FALLBACK);
+fetch('samples.json').then(r=>r.ok?r.json():Promise.reject()).then(l=>{if(Array.isArray(l)&&l.length)render(l)}).catch(()=>{});
+const step=d=>{const it=shelf.querySelector('.item');shelf.scrollBy({left:d*(it.offsetWidth+24),behavior:'smooth'})};
+document.getElementById('next').onclick=()=>step(-1);
+document.getElementById('prev').onclick=()=>step(1);
+shelf.tabIndex=0;
+shelf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const ic={
+ ad:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M9 8h6"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+};
+const svc=[
+ ['ad','إعلان خدمة','فيديو قصير يعرّف بخدمتك ومزاياها وينتهي بدعوة واضحة للتواصل.'],
+ ['box','إعلان منتج','اعرض منتجك وسعره وميزاته بحركة جذابة تناسب المتاجر والعروض.'],
+ ['book','قصة','احكِ قصة مشروعك أو عميلك أو مبادرتك بالصور والنص المتحرك.'],
+ ['chart','معلومات وشرح','حوّل الأرقام والخطوات والمعلومات إلى فيديو سهل الفهم.']
+];
+document.getElementById('svc').innerHTML=svc.map(([k,t,p])=>`<div class="s"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+const f=id=>document.getElementById(id);
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,Math.floor(+v||0)));
+const calc=()=>{const m=clamp(f('m').value,1,30),s=clamp(f('s').value,0,59),r=clamp(f('r').value,0,20);
+ const t=m*30+s*0.5+r*10;f('tot').textContent=t;
+ f('sum').textContent=`${m} × 30`+(s?` + ${s} × 0.5`:'')+(r?` + ${r} × 10`:'')+` = ${t} ريال`;};
+f('calc').addEventListener('input',calc);
+f('calc').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>
